@@ -1,0 +1,880 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yichao Cui &mdash; UX Research</title>
+<meta name="description" content="Yichao Cui — strategic UX researcher working in enterprise security software and human-AI interaction.">
+
+<style>
+/* ============================================================
+   SOFT EDITORIAL — flowy, warm, a designed feel
+   Curves, gradient washes, asymmetry and a display serif used at
+   large sizes only. Body copy stays in a sans and stays dark, so
+   the atmosphere never costs legibility.
+   ============================================================ */
+:root{
+  --plum:#5B4B8A;
+  --plum-deep:#3D3160;
+  --coral:#D2694F;        /* decorative fills and large type only */
+  --coral-ink:#A8462C;    /* darkened so small uppercase labels clear 4.5:1 */
+  --coral-soft:#F0A68E;
+  --sand:#E9C48B;
+  --sage:#7FA98F;
+
+  --canvas:#FBF8F4;
+  --canvas-2:#F5EFE8;
+  --card:#FFFFFF;
+  --ink:#221B2E;          /* headings  15.4:1 */
+  --ink2:#463E55;         /* body       8.6:1 */
+  --ink3:#6A6178;         /* meta       4.9:1 */
+  --ink4:#A79FB2;         /* decorative only */
+  --line:#E7DFD6;
+  --line-2:#F0EAE2;
+
+  --shadow:0 2px 6px rgba(34,27,46,.04), 0 18px 40px -22px rgba(34,27,46,.22);
+  --shadow-lg:0 4px 10px rgba(34,27,46,.05), 0 32px 64px -26px rgba(34,27,46,.3);
+  --r:24px;
+  --r-sm:16px;
+  --r-xs:10px;
+
+  --display:Baskerville,"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --ui:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+
+  --gutter:clamp(20px,4.2vw,64px);
+  --shell:1180px;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--canvas);color:var(--ink);font-family:var(--ui);font-size:16.5px;
+  line-height:1.68;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  overflow-x:hidden;position:relative}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+::selection{background:var(--coral-soft);color:var(--ink)}
+:focus{outline:none}
+:focus-visible{outline:2px solid var(--plum);outline-offset:3px;border-radius:6px}
+
+/* ---------------- ambient gradient wash ----------------
+   Kept to the page edges and behind headers only — never under
+   running text, which is what cost contrast in an earlier pass. */
+.aura{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.aura i{position:absolute;display:block;border-radius:50%;filter:blur(80px);opacity:.5;
+  will-change:transform,translate}
+.aura .a1{width:44vw;height:44vw;left:-18vw;top:-16vw;
+  background:radial-gradient(circle at 40% 40%,var(--plum),transparent 68%);
+  animation:float1 15s ease-in-out infinite}
+.aura .a2{width:38vw;height:38vw;right:-14vw;top:6vh;
+  background:radial-gradient(circle at 55% 45%,var(--coral-soft),transparent 68%);
+  animation:float2 19s ease-in-out infinite}
+.aura .a3{width:34vw;height:34vw;right:4vw;bottom:-16vw;
+  background:radial-gradient(circle at 50% 50%,var(--sage),transparent 70%);
+  animation:float3 23s ease-in-out infinite}
+@keyframes float1{0%,100%{transform:translate3d(0,0,0) scale(1)}
+  50%{transform:translate3d(11vw,9vh,0) scale(1.22)}}
+@keyframes float2{0%,100%{transform:translate3d(0,0,0) scale(1)}
+  50%{transform:translate3d(-12vw,11vh,0) scale(.84)}}
+@keyframes float3{0%,100%{transform:translate3d(0,0,0) scale(1)}
+  33%{transform:translate3d(-8vw,-7vh,0) scale(1.16)}
+  66%{transform:translate3d(7vw,6vh,0) scale(.9)}}
+
+.wrap{position:relative;z-index:2;width:100%;max-width:var(--shell);margin:0 auto;
+  padding:0 var(--gutter)}
+
+/* ---------------- masthead: floating pill ---------------- */
+.mast{position:sticky;top:0;z-index:100;padding:14px var(--gutter) 0;
+  background:linear-gradient(to bottom,var(--canvas) 62%,rgba(251,248,244,0))}
+.mast-in{max-width:var(--shell);margin:0 auto;padding:8px 8px 8px 22px;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+  background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  border:1px solid var(--line);border-radius:100px;box-shadow:var(--shadow)}
+.mark{display:flex;align-items:baseline;gap:11px;cursor:pointer}
+.mark b{font-family:var(--display);font-size:20px;font-weight:600;letter-spacing:-.005em;
+  white-space:nowrap}
+.mark span{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+.mark:hover b{color:var(--plum)}
+.nav{display:flex;align-items:center;gap:2px}
+.nav button{padding:9px 18px;border-radius:100px;font-size:15px;font-weight:500;color:var(--ink2);
+  transition:color .2s,background-color .2s}
+.nav button:hover{color:var(--ink);background:var(--canvas-2)}
+.nav button[aria-current="true"]{background:var(--plum);color:#fff;font-weight:600}
+
+/* ---------------- views ---------------- */
+.view{display:none}
+.view.active{display:block}
+
+/* ---------------- type ---------------- */
+.kick{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:650;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--coral-ink);margin-bottom:18px}
+.kick::before{content:"";width:26px;height:1.5px;background:var(--coral);border-radius:2px}
+h1{font-family:var(--display);font-size:clamp(34px,5.2vw,60px);font-weight:600;
+  letter-spacing:-.018em;line-height:1.12}
+h2.page{font-family:var(--display);font-size:clamp(30px,4.2vw,50px);font-weight:600;
+  letter-spacing:-.016em;line-height:1.14;text-wrap:balance}
+h3{font-family:var(--display);font-size:clamp(21px,2.1vw,27px);font-weight:600;
+  letter-spacing:-.008em;line-height:1.28;text-wrap:balance}
+h4{font-family:var(--display);font-size:21px;font-weight:600;line-height:1.3}
+.ital{font-style:italic;color:var(--plum)}
+p{max-width:70ch}
+.std{font-size:16.5px;line-height:1.72;color:var(--ink2)}
+.small{font-size:15px;line-height:1.64;color:var(--ink2)}
+.muted{color:var(--ink3)}
+.num{font-variant-numeric:tabular-nums}
+.mark-hl{background:linear-gradient(transparent 58%,var(--coral-soft) 58%);padding:0 3px}
+
+/* ---------------- cards ---------------- */
+.card,.sect{background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  box-shadow:var(--shadow);padding:clamp(24px,3vw,38px)}
+.sect{margin-bottom:18px}
+.sect > h4{font-family:var(--ui);font-size:12px;font-weight:650;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--coral-ink);margin-bottom:16px}
+.sect .col{min-width:0}
+.sect p + p{margin-top:13px}
+
+.page-head{padding:clamp(48px,7vh,82px) 0 clamp(26px,3.6vh,40px)}
+.page-head h2.page{margin-bottom:16px}
+.page-head .std{max-width:66ch}
+
+/* ---------------- buttons ---------------- */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 26px;border-radius:100px;
+  font-size:15px;font-weight:600;background:var(--plum);color:#fff;border:1px solid var(--plum);
+  transition:transform .22s var(--ease),box-shadow .22s var(--ease),background-color .22s}
+.btn:hover{background:var(--plum-deep);border-color:var(--plum-deep);transform:translateY(-2px);
+  box-shadow:0 12px 26px -10px rgba(91,75,138,.6)}
+.btn:active{transform:translateY(0)}
+.btn svg{width:15px;height:15px;transition:transform .22s var(--ease)}
+.btn:hover svg{transform:translateX(3px)}
+.btn.ghost{background:rgba(255,255,255,.7);color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{background:#fff;border-color:var(--plum);color:var(--plum)}
+
+.tlink{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;
+  color:var(--plum)}
+.tlink svg{width:14px;height:14px;transition:transform .22s var(--ease)}
+.tlink:hover svg{transform:translateX(4px)}
+
+.tags{display:flex;flex-wrap:wrap;gap:7px}
+.tag{font-size:12.5px;font-weight:600;color:var(--plum);background:rgba(91,75,138,.09);
+  border-radius:100px;padding:5px 13px}
+
+/* ---------------- stat cards ---------------- */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.stats div{background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:var(--r-sm);
+  padding:18px 20px;box-shadow:var(--shadow)}
+.stats b{display:block;font-family:var(--display);font-size:32px;font-weight:600;
+  letter-spacing:-.02em;color:var(--plum);font-variant-numeric:tabular-nums;line-height:1;
+  margin-bottom:7px}
+.stats span{font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--ink3);line-height:1.4;display:block}
+
+/* ---------------- findings / impact ---------------- */
+.flist{display:grid;gap:14px}
+.flist > div{background:var(--canvas-2);border-radius:var(--r-sm);padding:18px 22px}
+.flist b{display:block;font-family:var(--display);font-size:18px;font-weight:600;color:var(--ink);
+  margin-bottom:6px;line-height:1.36}
+.flist p{font-size:15.5px;line-height:1.66;color:var(--ink2)}
+
+/* ---------------- numbered process ---------------- */
+.steps{display:grid;gap:12px}
+.steps > div{display:grid;grid-template-columns:34px minmax(0,1fr);gap:16px;align-items:start;
+  background:var(--canvas-2);border-radius:var(--r-sm);padding:16px 20px}
+.steps .n{display:grid;place-items:center;width:30px;height:30px;border-radius:100px;
+  background:var(--coral);color:#fff;font-size:12.5px;font-weight:700;font-family:var(--ui)}
+.steps p{font-size:15.5px;line-height:1.66;color:var(--ink2)}
+.steps b{color:var(--ink);font-weight:660}
+
+/* ---------------- table ---------------- */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r-sm);background:#fff}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:520px}
+th{text-align:left;font-size:11px;font-weight:680;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--ink3);padding:13px 16px;background:var(--canvas-2)}
+td{padding:13px 16px;border-top:1px solid var(--line-2);color:var(--ink2);vertical-align:top}
+td b{color:var(--ink);font-weight:640}
+
+.callout{background:rgba(210,105,79,.09);border-radius:var(--r-sm);padding:18px 22px;
+  font-size:16px;color:var(--ink2);font-style:italic}
+.callout b{color:var(--ink);font-weight:650;font-style:normal}
+
+/* ---------------- landing ---------------- */
+#v-index{padding:clamp(40px,6.5vh,80px) 0 clamp(56px,8vh,92px)}
+.about{display:grid;grid-template-columns:minmax(0,264px) minmax(0,1fr);
+  gap:clamp(30px,5.4vw,80px);align-items:start}
+.portrait{position:relative;aspect-ratio:1/1;background:var(--canvas-2);
+  border:6px solid #fff;border-radius:50% 50% 48% 52% / 52% 48% 52% 48%;
+  overflow:hidden;display:grid;place-items:center;box-shadow:var(--shadow-lg);
+  transition:border-radius 1.2s var(--ease)}
+.portrait:hover{border-radius:48% 52% 52% 48% / 48% 52% 48% 52%}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2}
+.portrait .ph{text-align:center;padding:10px}
+.portrait .ph b{display:block;font-family:var(--mono);font-size:10px;color:var(--ink4);
+  margin-bottom:3px}
+.portrait .ph span{font-family:var(--mono);font-size:9px;color:var(--ink4)}
+.bio h1{margin-bottom:22px;max-width:16ch}
+/* Even paragraphs, one clear blank line between them — no rules, no size
+   hierarchy. Separators and a lead size made this fussier, not more scannable. */
+.bio p{font-size:16.5px;line-height:1.72;color:var(--ink2);max-width:64ch}
+.bio p + p{margin-top:22px}
+.bio b{font-weight:660;color:var(--ink)}
+.bio .name{display:none}
+.hero-stats{margin-top:clamp(30px,4.6vh,44px)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+
+/* ---------------- work index: alternating, offset cards ---------------- */
+.plist{display:grid;gap:22px}
+.pcard{display:grid;grid-template-columns:270px minmax(0,1fr);gap:clamp(20px,3vw,38px);
+  align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  box-shadow:var(--shadow);padding:clamp(18px,2vw,24px);cursor:pointer;
+  transition:transform .28s var(--ease),box-shadow .28s var(--ease)}
+.pcard:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg)}
+.pcard:nth-child(even){direction:rtl}
+.pcard:nth-child(even) > *{direction:ltr}
+.pcard:nth-child(odd){margin-right:clamp(0px,3vw,44px)}
+.pcard:nth-child(even){margin-left:clamp(0px,3vw,44px)}
+.pcover{position:relative;aspect-ratio:4/3;background:var(--canvas-2);border-radius:var(--r-sm);
+  overflow:hidden;display:grid;place-items:center}
+.pcover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2}
+.pcover .ph{text-align:center;padding:10px}
+.pcover .ph b{display:block;font-family:var(--mono);font-size:10px;color:var(--ink4);
+  margin-bottom:3px}
+.pcover .ph span{font-family:var(--mono);font-size:9px;color:var(--ink4)}
+.pbody{display:flex;flex-direction:column;gap:11px;min-width:0;padding:4px 8px}
+.pnum{display:flex;align-items:center;gap:11px;font-size:11.5px;font-weight:680;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+.pnum b{font-family:var(--display);font-size:30px;font-weight:600;color:var(--coral-soft);
+  letter-spacing:0;line-height:1}
+.pmeta{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:13.5px;color:var(--ink3);
+  padding-top:12px;border-top:1px solid var(--line-2)}
+.pmeta b{color:var(--ink2);font-weight:650}
+
+/* ---------------- project detail ---------------- */
+.back{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;
+  color:var(--ink3);margin-bottom:22px}
+.back:hover{color:var(--plum)}
+.back svg{width:14px;height:14px;transition:transform .22s var(--ease)}
+.back:hover svg{transform:translateX(-3px)}
+.dhead{padding:clamp(32px,4.6vh,54px) 0 clamp(22px,3vh,32px)}
+.dhead h1{max-width:20ch;margin-bottom:18px}
+.dsum{font-size:18px;line-height:1.64;color:var(--ink2);max-width:62ch;font-style:italic}
+.dnav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;
+  padding:34px 0 78px;margin-top:22px;border-top:1px solid var(--line)}
+.reflect{background:linear-gradient(135deg,var(--plum-deep),var(--plum) 70%,#6E5C9E);
+  border-radius:var(--r);padding:clamp(26px,3vw,40px);color:#fff;box-shadow:var(--shadow-lg)}
+.reflect h5{font-size:11.5px;font-weight:680;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--coral-soft);margin-bottom:14px}
+.reflect p{font-family:var(--display);font-size:18.5px;line-height:1.66;
+  color:rgba(255,255,255,.94);max-width:66ch}
+.reflect p + p{margin-top:14px}
+
+/* ---------------- resume ---------------- */
+/* ---------------- contact ---------------- */
+.clist{display:grid;gap:12px}
+.clist a{display:flex;align-items:center;justify-content:space-between;gap:16px;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r-sm);
+  box-shadow:var(--shadow);padding:18px 24px;
+  transition:transform .22s var(--ease),box-shadow .22s var(--ease)}
+.clist a:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.clist .l{display:flex;align-items:baseline;gap:15px;min-width:0}
+.clist b{font-family:var(--display);font-size:19px;font-weight:600;white-space:nowrap}
+.clist em{font-style:normal;font-size:14.5px;color:var(--ink3);overflow:hidden;
+  text-overflow:ellipsis}
+.clist svg{width:16px;height:16px;color:var(--ink4);flex:none;transition:color .2s,transform .22s}
+.clist a:hover svg{color:var(--coral);transform:translate(3px,-3px)}
+
+/* ---------------- contact ---------------- */
+.contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:clamp(28px,5vw,72px);align-items:start;padding-top:clamp(44px,6.5vh,78px)}
+.c-photo{position:relative;aspect-ratio:4/3;background:var(--canvas-2);border-radius:var(--r);
+  overflow:hidden;display:grid;place-items:center;box-shadow:var(--shadow-lg)}
+.c-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2}
+.c-photo .ph{text-align:center}
+.c-photo .ph b{display:block;font-family:var(--mono);font-size:10px;color:var(--ink4);margin-bottom:3px}
+.c-photo .ph span{font-family:var(--mono);font-size:9px;color:var(--ink4)}
+
+.cform{display:grid;gap:6px;max-width:560px}
+.cform label{font-size:15px;font-weight:650;color:var(--ink);margin-top:12px}
+.cform input,.cform textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);
+  background:#fff;border:1px solid var(--line);border-radius:var(--r-sm);padding:14px 18px;
+  transition:border-color .2s,box-shadow .2s}
+.cform textarea{resize:vertical;min-height:170px;line-height:1.6}
+.cform input::placeholder,.cform textarea::placeholder{color:var(--ink4)}
+.cform input:focus,.cform textarea:focus{border-color:var(--plum);
+  box-shadow:0 0 0 3px rgba(91,75,138,.14);outline:none}
+.cform input[aria-invalid="true"],.cform textarea[aria-invalid="true"]{border-color:var(--coral-ink)}
+.cform .btn{justify-self:start;margin-top:22px}
+.cnote{font-size:13.5px;color:var(--ink3);margin-top:12px;max-width:46ch}
+.cnote.err{color:var(--coral-ink);font-weight:600}
+@media (max-width:760px){
+  .contact-grid{grid-template-columns:1fr;gap:26px}
+}
+
+/* ---------------- footer ---------------- */
+.foot{position:relative;z-index:2;border-top:1px solid var(--line);margin-top:24px}
+.foot-in{max-width:var(--shell);margin:0 auto;padding:24px var(--gutter) 34px;display:flex;
+  flex-wrap:wrap;justify-content:space-between;gap:10px 20px;font-size:14px;color:var(--ink3)}
+.foot-in a:hover{color:var(--plum)}
+
+/* ---------------- publications ---------------- */
+.cites{list-style:none;display:grid;gap:18px}
+.cites li{display:grid;grid-template-columns:38px minmax(0,1fr);gap:14px;align-items:start}
+.cites .ref{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--plum);
+  background:rgba(91,75,138,.09);border-radius:8px;padding:5px 0;text-align:center}
+.cites p{font-size:15.5px;line-height:1.62;color:var(--ink2);max-width:78ch}
+.cites b{color:var(--ink);font-weight:700}
+.cites i{font-style:italic;color:var(--ink3)}
+.cites em{display:inline-block;font-style:normal;font-size:12px;font-weight:650;color:var(--coral-ink);
+  background:rgba(210,105,79,.1);border-radius:100px;padding:3px 11px;margin-left:4px;
+  white-space:nowrap}
+.ln{color:var(--plum);font-weight:550;text-decoration:underline;text-underline-offset:3px;
+  text-decoration-color:rgba(91,75,138,.4)}
+.ln:hover{text-decoration-color:var(--plum)}
+@media (max-width:620px){
+  .cites li{grid-template-columns:1fr;gap:6px}
+  .cites .ref{width:38px}
+}
+
+/* ---------------- reveal ---------------- */
+[data-reveal]{opacity:0;transform:translateY(16px);
+  transition:opacity .7s var(--ease),transform .7s var(--ease);
+  transition-delay:calc(var(--i,0) * 65ms)}
+[data-reveal].in{opacity:1;transform:none}
+
+/* ---------------- responsive ---------------- */
+@media (max-width:900px){.pcard{grid-template-columns:210px minmax(0,1fr)}}
+@media (max-width:760px){
+  .about{grid-template-columns:1fr;gap:26px}
+  .about > div:first-child{display:grid;grid-template-columns:150px minmax(0,1fr);gap:22px;
+    align-items:start}
+  .pcard,.pcard:nth-child(even){grid-template-columns:1fr;gap:18px;direction:ltr;
+    margin-left:0;margin-right:0}
+  .pcard:nth-child(odd){margin-right:0}
+}
+@media (max-width:620px){
+  .mast{padding:10px var(--gutter) 0}
+  .mast-in{flex-wrap:wrap;border-radius:var(--r-sm);padding:10px 12px}
+  .mark{padding-left:6px}
+  .mark span{display:none}
+  .nav{width:100%;justify-content:space-between}
+  .nav button{flex:1;justify-content:center;padding:9px 6px;font-size:14.5px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  table{min-width:440px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.001ms !important;animation-duration:.001ms !important;
+    animation-iteration-count:1 !important}
+  [data-reveal]{opacity:1;transform:none}
+}
+</style>
+</head>
+
+<body>
+<div class="aura" aria-hidden="true"><i class="a1" data-depth="130"></i><i class="a2" data-depth="-95"></i><i class="a3" data-depth="70"></i></div>
+
+<header class="mast">
+  <div class="mast-in">
+    <div class="mark" data-go="index" role="button" tabindex="0">
+      <b>Yichao Cui</b><span>UX Research</span>
+    </div>
+    <nav class="nav" aria-label="Primary">
+      <button data-go="index" aria-current="false">About Me</button>
+      <button data-go="work" aria-current="false">Selected Work</button>
+      <button data-go="pubs" aria-current="false">Publications</button>
+      <button data-go="contact" aria-current="false">Contact</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ==================== INDEX ==================== -->
+<section class="view active" id="v-index">
+  <div class="wrap">
+
+    <h2 class="page" data-reveal style="margin-bottom:clamp(26px,3.6vh,38px)">About Me</h2>
+
+    <div class="about">
+      <div data-reveal>
+        <div class="portrait" id="face">
+          <div class="ph"><b>PORTRAIT</b><span>portrait-web.jpg &middot; 1:1</span></div>
+        </div>
+      </div>
+
+      <div class="bio" data-reveal style="--i:1">
+        <p>Welcome! I&rsquo;m a UX Researcher with 5+ years of experience conducting strategic and
+          applied research across industry and academia. I specialize in navigating
+          <span class="mark-hl">complex enterprise systems</span> and exploring how people interact
+          with <span class="mark-hl">emerging AI technologies</span>.</p>
+
+        <p>Currently, I lead UX research for the Security Operations business unit at
+          <b>ServiceNow</b>, where I own research across five enterprise products, spanning security
+          case management, vulnerability management and AI agents.</p>
+
+        <p>I also have worked as UX Research Assistant in industry-sponsored product research to inform
+          <b>Capital One</b> and <b>IHG</b>&rsquo;s product strategies, shaped Gen Z banking products and
+          travel booking recommendations.</p>
+
+        <p>Since 2020 I have collaborated with
+          <a class="ln" href="https://naomi-yamashita.net/cv/" target="_blank" rel="noopener">Prof.
+          Naomi Yamashita</a> and
+          <a class="ln" href="https://www.yclee.net" target="_blank" rel="noopener">Prof. Yi-Chieh
+          Lee</a> on mixed-methods research into human-AI interaction, health, online communities, and
+          social media. My research has been published at <b>CHI</b> and <b>CSCW</b>, two leading conferences
+          in HCI.
+          You can explore my full list of publications on
+          <a class="ln" href="https://scholar.google.com/citations?user=YdXfDw4AAAAJ&amp;hl=en"
+          target="_blank" rel="noopener">Google Scholar</a>.</p>
+
+        <p>I hold an M.S. in Information Systems from <b>Cornell University</b>, an M.A. from
+          <b>Stanford University</b> and a B.A. from <b>Peking University</b>.</p>
+
+        <div class="hero-stats stats">
+          <div><b class="num">5+</b><span>Years of research</span></div>
+          <div><b class="num">5</b><span>Enterprise products</span></div>
+          <div><b class="num">$1B+</b><span>Business unit supported</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ==================== WORK ==================== -->
+<section class="view" id="v-work">
+  <div class="wrap">
+    <div class="page-head">
+      <div class="kick" data-reveal>Selected work</div>
+      <h2 class="page" data-reveal style="--i:1">Four studies that changed what the roadmap said.</h2>
+    </div>
+    <div class="plist" id="plist"></div>
+    <div style="height:70px"></div>
+  </div>
+</section>
+
+<!-- project detail views are generated into here -->
+<div id="details"></div>
+
+<!-- ==================== PUBLICATIONS ==================== -->
+<section class="view" id="v-pubs">
+  <div class="wrap">
+    <div class="page-head">
+      <div class="kick" data-reveal>Peer-reviewed research</div>
+      <h2 class="page" data-reveal style="--i:1">Publications</h2>
+      <p class="std" data-reveal style="--i:2">
+        <a class="ln" href="https://scholar.google.com/citations?user=YdXfDw4AAAAJ&amp;hl=en"
+           target="_blank" rel="noopener">View my publications on Google Scholar</a>.
+      </p>
+    </div>
+
+    <div class="sect" data-reveal>
+      <h4>Conference &amp; journal papers</h4>
+      <div class="col">
+        <ol class="cites">
+          <li>
+            <span class="ref">c1</span>
+            <p><b>Y. Cui</b>, Y. J. Lee, J. Jamieson, N. Yamashita, Y.-C. Lee.
+              Exploring Effects of Chatbot&rsquo;s Interpretation and Self-Disclosure on Mental Illness
+              Stigma. <i>Proceedings of the ACM on Human-Computer Interaction 8 (CSCW1)</i>.
+              <em>CSCW 2024</em></p>
+          </li>
+          <li>
+            <span class="ref">c2</span>
+            <p>Y.-C. Lee, <b>Y. Cui</b>, J. Jamieson, W. Fu, N. Yamashita.
+              Exploring Effects of Chatbot-based Social Contact on Reducing Mental Illness Stigma.
+              <i>Proceedings of the 2023 CHI Conference on Human Factors in Computing Systems</i>.
+              <em>CHI 2023</em></p>
+          </li>
+          <li>
+            <span class="ref">c3</span>
+            <p><b>Y. Cui</b>, N. Yamashita, M. Liu, Y.-C. Lee.
+              &ldquo;So Close, yet so Far&rdquo;: Exploring Sexual-Minority Women&rsquo;s
+              Relationship-Building via Online Dating in China.
+              <i>Proceedings of the 2022 CHI Conference on Human Factors in Computing Systems</i>.
+              <em>CHI 2022</em></p>
+          </li>
+          <li>
+            <span class="ref">c4</span>
+            <p><b>Y. Cui</b>, N. Yamashita, Y.-C. Lee.
+              &ldquo;We Gather Together, We Collaborate Together&rdquo;: Exploring the Challenges and
+              Strategies of Chinese Lesbian and Bisexual Women&rsquo;s Online Communities on Weibo.
+              <i>Proceedings of the ACM on Human-Computer Interaction 6 (CSCW2)</i>.
+              <em>CSCW 2022</em></p>
+          </li>
+        </ol>
+      </div>
+    </div>
+
+
+    <div style="height:70px"></div>
+  </div>
+</section>
+
+<!-- ==================== CONTACT ==================== -->
+<section class="view" id="v-contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="c-photo" data-reveal id="cphoto">
+        <div class="ph"><b>IMAGE</b><span>p5-web.jpg</span></div>
+      </div>
+
+      <div data-reveal style="--i:1">
+        <h2 class="page" style="margin-bottom:16px">Get in touch!</h2>
+        <p class="std" style="max-width:46ch;margin-bottom:26px">
+          Do you have a product idea, want to discuss a project, or need a researcher?
+          Drop me an email!
+        </p>
+
+        <form class="cform" id="cform" novalidate>
+          <label for="cf-email">Email</label>
+          <input id="cf-email" name="email" type="email" placeholder="Your email" autocomplete="email">
+
+          <label for="cf-name">Name</label>
+          <input id="cf-name" name="name" type="text" placeholder="Your name" autocomplete="name">
+
+          <label for="cf-msg">Message</label>
+          <textarea id="cf-msg" name="message" rows="8" placeholder="Write your message here..."></textarea>
+
+          <button class="btn" type="submit">Send email
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                 stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+          <p class="cnote" id="cf-note">This opens your own email app with the message ready to send.</p>
+        </form>
+      </div>
+    </div>
+    <div style="height:70px"></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <span>Yichao Cui &middot; UX Research</span>
+    <span><a href="mailto:yichao028@gmail.com">yichao028@gmail.com</a> &middot;
+      <a href="https://linkedin.com/in/yichaocuiux" target="_blank" rel="noopener">LinkedIn</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+const $=(s,r)=>(r||document).querySelector(s);
+const $$=(s,r)=>Array.from((r||document).querySelectorAll(s));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* rAF is suspended in a background tab; without a timer fallback the page
+   would stay invisible for anyone opening the link in one. */
+function nextFrame(fn){let ran=false;const go=()=>{if(!ran){ran=true;fn();}};
+  requestAnimationFrame(go);setTimeout(go,80);}
+
+const ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const BACK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>';
+
+/* ============================================================
+   PROJECT CONTENT
+   ============================================================ */
+const P=[
+{id:'p1',n:'01',kind:'Foundational research &middot; Prototype validation',
+ title:'Turning a stalled redesign into a fully revamped user experience',
+ hook:'Led foundational research that redirected a stalled flagship redesign from a ground-up rebuild to a fix-first strategy, lifting adoption from 45% to 55% and contributing to $1M+ in retained renewals.',
+ sum:'Avoided an unnecessary ground-up rebuild. 7 of 11 improvement areas prioritized for release instead of restarting.',
+ meta:[['Role','Sole researcher, end to end'],['Methods','Interviews, prototype testing']],
+ stats:[['45&rarr;55%','Adoption within one year'],['$1M+','Retained renewals'],['7 of 11','Improvements prioritised'],['42','Research sessions']],
+ context:['A flagship redesign stalled: more than half of enterprise customers stayed on the legacy experience, and several called the new one a barrier to renewal. Before a costly ground-up rebuild, the team needed to know what was broken and what was worth keeping.'],
+ role:['Led the research end to end &mdash; scoping, recruitment, interviews, synthesis &mdash; with the Head of Product, two PMs, the Design Manager, and a senior designer.'],
+ process:[['Aligned around the unknowns','A cross-functional workshop surfaced 20 documented assumptions.'],
+   ['Phase 1 &mdash; diagnosed the adoption problem','18 interviews, 15 enterprise customers, 7+ industries &mdash; migrated vs. stalled accounts. Focused on the &ldquo;why&rdquo;: interviews over a survey &mdash; was this the right experience, not just a usable one?'],
+   ['Phase 2 &mdash; validated the redesign','24 prototype sessions with 21 customers before Design committed.']],
+ findings:[['Keep critical information visible and easy to scan','Tab switching forced analysts to rebuild context. The consolidated landing page and content tree became the architectural foundation.'],
+   ['Keep secondary actions within the incident context','Response-task creation moved into a sidebar; filters sit directly above the data table.'],
+   ['Protect analysts&rsquo; primary workspace','Four columns felt crowded on laptops. Work notes stayed right; the checklist moved central.'],
+   ['Design around recurring user mindsets','5 patterns &mdash; including &ldquo;Familiar beats clever&rdquo; &mdash; became a reusable decision framework.']],
+ table:{head:['Improvement area','Reach','Impact','Prioritised'],
+   rows:[['Tab switching breaks investigation flow','Most customers','High','Yes'],
+     ['Scrolling to reach key incident fields','Most customers','High','Yes'],
+     ['Overview adds clicks without aiding triage','Most customers','High','Yes'],
+     ['Auto-opening panel needs manual closing','Some customers','High','Yes'],
+     ['Duplicate entry points obscure the right tab','Some customers','Medium','Yes'],
+     ['Filtering repeats setup across sessions','Few customers','Low','&mdash;'],
+     ['Manual refresh to keep queues current','Few customers','Low','&mdash;']],
+   note:'Abstracted from the prioritisation matrix used with Product and Design. Customer names and product screens are omitted.'},
+ impact:[['Avoided an unnecessary ground-up rebuild','7 of 11 improvement areas prioritized for release instead of restarting.'],
+   ['Addressed roughly half of the prior year&rsquo;s design debt','Validation finalized a base design, confirmed 3 variations, and identified 6 refinements.'],
+   ['Adoption increased from 45% to 55% within one year','The redesign contributed to $1M+ in retained renewals.'],
+   ['Introduced a reusable research sequence','&ldquo;Validate assumptions before fielding&rdquo; was reused on other flagship initiatives.'],
+   ['Created a lasting decision framework','5 user mindsets became the lens for evaluating future concepts.']],
+ reflect:['When adoption struggles, the answer is not more redesign &mdash; it is reducing uncertainty about what must change and what users already value. Adoption rarely breaks on one usability issue; it sits between workflow fit, familiarity, information architecture, and willingness to change.']},
+
+{id:'p2',n:'02',kind:'JTBD interviews &middot; Opportunity definition',
+ title:'Defining the first use case for a cybersecurity AI agent',
+ hook:'Led JTBD research that turned an internally debated backlog into a ranked set of AI-agent opportunities, defining the first use case and its human-in-the-loop trust boundary.',
+ sum:'Informed the first AI-agent use case. An internally debated list became a user-grounded ranking of 3; Product took the top 2.',
+ meta:[['Role','Led end to end'],['Methods','JTBD interviews']],
+ stats:[['1&ndash;2 hrs','Saved per manager, per week'],['~2 months','Product &amp; engineering effort avoided']],
+ context:['The company moved quickly into AI agents with several hypothesized use cases and no user evidence. We needed to find where an agent creates real value in security managers&rsquo; daily work &mdash; and where human judgment must stay in control.'],
+ role:['Led the study end to end &mdash; scoping, recruitment, interviews, synthesis &mdash; partnering with the PMs and designer driving AI-agent work for the business unit.'],
+ process:[['Reframed the problem to two foundational questions','Who are security managers, and where do recurring challenges create agent opportunities?'],
+   ['Conducted JTBD interviews','4 managers leading global SOCs with 10+ analysts and 400&ndash;700 incidents a month.'],
+   ['Prioritized opportunities','Ranked by consistency of need, effort reduced, and where human judgment must remain.']],
+ findings:[['Explain why incident-response time deviates from target','Surface deviations and supporting evidence; leave interpretation to the manager.'],
+   ['Highlight likely bottlenecks behind slower response','Use assignment timing, reassignment, and follow-up duration for a first-pass diagnosis.'],
+   ['Support incident-quality and compliance reviews','Select cases, summarize notes, flag deviations &mdash; managers keep final judgment.']],
+ pull:'Across all three opportunities, the same pattern emerged: AI earned trust by reducing the investigation required before a decision &mdash; not by making the decision itself.',
+ table:{head:['Opportunity','Consistency of need','Effort reduced','Outcome'],
+   rows:[['Explain why response time deviates from target','High','High','Selected &mdash; first build'],
+     ['Surface likely bottlenecks behind slower response','High','Medium','Selected &mdash; second'],
+     ['Support incident-quality &amp; compliance review','Medium','Medium','Deferred']],
+   note:'Ranking criteria applied across the four JTBD interviews.'},
+ impact:[['Informed the first AI-agent use case','An internally debated list became a user-grounded ranking of 3; Product took the top 2.'],
+   ['Established a testable efficiency hypothesis','Estimated 1&ndash;2 hours saved per security manager per week.'],
+   ['Reduced risk before build','Avoided roughly 2 months of Product and Engineering effort on a lower-priority concept.'],
+   ['Defined a human-in-the-loop trust boundary','AI reduces investigative legwork; final operational and compliance calls stay human.']],
+ reflect:['Start with the work, not the technology: what users want to delegate matters more than what an agent can automate. Trust depends less on whether AI is accurate than on what users hand over &mdash; and what happens if the AI is wrong.']},
+
+{id:'p3',n:'03',kind:'Concept testing &middot; AI interaction patterns',
+ title:'Designing trust, control and transparency into AI-native security experiences',
+ hook:'Owned the security research for a cross-business-unit AI initiative, shaping four trust, transparency and control patterns in the shipped AI-native experience.',
+ sum:'Shaped key interaction patterns in the shipped AI experience. Expandable AI reasoning, manual approval for consequential actions, feedback on rejected actions.',
+ meta:[['Role','Owned research for my business unit'],['Methods','Concept and prototype testing']],
+ stats:[['4','Patterns shaped in the shipped experience'],['Cross-BU','Guidance reused by other teams']],
+ context:['As the company moved toward an AI-native vision, Design had proposed general AI interaction patterns. We needed to know whether they worked for security professionals, and how they should support trust and control when AI acts on a user&rsquo;s behalf.'],
+ role:['Owned the research for my business unit inside a cross-BU initiative &mdash; recruitment through synthesis &mdash; and presented with the team to the Product VP and Design VP.'],
+ process:[['Reframed the research','From testing patterns in isolation to where AI can act, and how patterns fit mental models.'],
+   ['Mapped what we knew vs. needed to validate','Separated tasks users would delegate, review, or keep.'],
+   ['Validated the use cases first','2 exploratory sessions to clarify assumptions before prototypes.'],
+   ['Tested the interactions','5 concept-testing sessions on reasoning, trust, control, and oversight.']],
+ findings:[['Make AI reasoning available without overwhelming the workflow','Access on demand, not always on &mdash; an expandable view balanced transparency with focus.'],
+   ['Preserve human control over consequential actions','Routine work can be delegated; user-facing actions need approval and feedback.'],
+   ['Keep AI and human actions in one operational history','A unified timeline supports reconstruction, real-time collaboration, and audits.'],
+   ['Make AI-generated information traceable','Show the references behind outputs and separate AI interpretation from system fact.']],
+ table:{head:['Task type','Autonomy expected','Mechanism'],
+   rows:[['Routine, reversible background work','Delegate','Expandable AI reasoning'],
+     ['Proposed actions affecting end users','Review before execution','Manual approval, partial approval, feedback'],
+     ['Consequential and compliance judgment','Retain with the human','Unified AI + human timeline, traceable references']],
+   note:'The autonomy boundary that emerged across the concept-testing sessions.'},
+ impact:[['Shaped key interaction patterns in the shipped AI experience','Expandable AI reasoning, manual approval for consequential actions, feedback on rejected actions.'],
+   ['Improved visibility and accountability','A unified timeline of AI and human activity now supports collaboration and audits.'],
+   ['Created reusable AI design guidance','A knowledge base referenced by teams in other business units.']],
+ reflect:['Trust was not earned by intelligent-looking output. It came from visible reasoning, control over consequential actions, clear provenance, and accountability for what both sides did. UXR&rsquo;s job is evaluating system behavior and the human&ndash;AI relationship, not just usability.']},
+
+{id:'p4',n:'04',kind:'Mixed methods &middot; Cross-functional programme',
+ title:'Turning implementation barriers into cross-functional initiatives',
+ hook:'Co-led a mixed-methods implementation study that turned a broad adoption concern into a sequenced roadmap owned across five functions.',
+ sum:'Turned a broad concern into a shared roadmap. Short-, medium-, and long-term recommendations for five functions.',
+ meta:[['Role','Co-led with one researcher'],['Methods','Literature review, interviews']],
+ stats:[['5','Functions aligned'],['15+','Products in scope'],['3','Roadmap horizons']],
+ context:['Adoption was a top priority and implementation the critical lever. Customers stalled on foundational features, and real-world adoption sat below the 50% internal target across a portfolio of 15+ products.'],
+ role:['Ran the study with another researcher &mdash; literature review plus interviews with 5 customers, 9 implementation partners, and 2 internal teams &mdash; alongside product leadership, Partner Excellence, and Customer Success.'],
+ process:[['Scoped before fielding','Reviewed implementation studies from other business units to isolate open questions.'],
+   ['Adapted an existing framework','Focused the study on the hypotheses leadership most needed tested.'],
+   ['Interviewed the people doing the work','5 customers and 9 implementation partners &mdash; administrators, implementers, and solution architects &mdash; plus 2 internal teams.'],
+   ['Identified why barriers existed','Interviews traced the root causes, the workarounds implementers built, and the support they expected.']],
+ findings:[['Set expectations before implementation','Unclear tiers and constraints drove customization and slow time to value; enablement arrived too late.'],
+   ['Make guidance findable and actionable','Good resources were scattered; customers needed a centralized, role-specific path.'],
+   ['Reduce friction when implementation becomes complex','Integrations, configuration limits, and slow support cases delayed every role.']],
+ table:{head:['Journey stage','Barrier','Horizon','Owner'],
+   rows:[['Expectations','Tiers and scope unclear at kickoff','Short','Product, Customer Success'],
+     ['Guidance','Resources scattered across platforms','Medium','Documentation'],
+     ['Configuration','Integrations and limited config tooling','Long','Product, Engineering'],
+     ['Support','Slow escalation paths','Medium','Customer Success']],
+   note:'Recommendations were organised into short-, medium- and long-term horizons with named owners.'},
+ impact:[['Turned a broad concern into a shared roadmap','Short-, medium-, and long-term recommendations for five functions.'],
+   ['Aligned 5 functions around shared evidence','A common view of barriers and clearer ownership of improvements.'],
+   ['Strengthened the Resource Library as a central hub','Outbound PMs refined it into a destination for updates, announcements, FAQs, and quick-start guidance.'],
+   ['Prompted documentation centralization','The Documentation team consolidated scattered resources across the security product portfolio.']],
+ reflect:['Enterprise experience does not begin and end in the interface &mdash; expectations, onboarding, documentation, partners, and support shape it too. And handoff is the start of a measurement loop, not the end of the research.']}
+];
+
+/* ============================================================
+   RENDER
+   ============================================================ */
+const cover = id => '<div class="pcover" data-cover="'+id+'"><div class="ph"><b>COVER IMAGE</b>'+
+  '<span>'+id+'-web.jpg &middot; 4:3</span></div></div>';
+
+$('#plist').innerHTML = P.map(p=>
+  '<article class="pcard" data-go="'+p.id+'" role="link" tabindex="0">'+
+    cover(p.id)+
+    '<div class="pbody">'+
+      '<div class="pnum"><b>'+p.n+'</b><span>'+p.kind+'</span></div>'+
+      '<h3>'+p.title+'</h3>'+
+      '<p class="std">'+p.hook+'</p>'+
+      '<div class="pmeta">'+p.meta.map(m=>'<span><b>'+m[0]+'</b> '+m[1]+'</span>').join('')+'</div>'+
+      '<span class="tlink">Read the full story '+ARROW+'</span>'+
+    '</div>'+
+  '</article>').join('');
+
+$('#details').innerHTML = P.map((p,i)=>{
+  const nx=P[(i+1)%P.length];
+  const sect=(label,inner)=>'<div class="sect" data-reveal><h4>'+label+'</h4><div class="col">'+inner+'</div></div>';
+  const paras=a=>a.map(t=>'<p class="std">'+t+'</p>').join('');
+  const flist=a=>'<div class="flist">'+a.map(x=>'<div><b>'+x[0]+'</b><p>'+x[1]+'</p></div>').join('')+'</div>';
+  const steps='<div class="steps">'+p.process.map((x,k)=>
+    '<div><span class="n">'+String(k+1).padStart(2,'0')+'</span><p><b>'+x[0]+'.</b> '+x[1]+'</p></div>').join('')+'</div>';
+  const tbl='<div class="tw"><table><thead><tr>'+p.table.head.map(h=>'<th>'+h+'</th>').join('')+
+    '</tr></thead><tbody>'+p.table.rows.map(r=>'<tr>'+r.map((c,ci)=>
+      '<td'+(ci===0?'><b>'+c+'</b>':'>'+c)+'</td>').join('')+'</tr>').join('')+
+    '</tbody></table></div><p class="small muted" style="margin-top:9px">'+p.table.note+'</p>';
+  const pull = p.pull ? '<div class="callout" style="margin-top:14px">'+p.pull+'</div>' : '';
+  return '<section class="view" id="v-'+p.id+'"><div class="wrap">'+
+    '<div class="dhead">'+
+      '<a class="back" data-go="work" href="#work">'+BACK+' All work</a>'+
+      '<div class="kick" data-reveal>Project '+p.n+' &middot; '+p.kind+'</div>'+
+      '<h1 data-reveal style="--i:1">'+p.title+'</h1>'+
+      '<p class="dsum" data-reveal style="--i:2">'+p.sum+'</p>'+
+    '</div>'+
+    '<div data-reveal style="--i:3" class="stats">'+p.stats.map(s=>
+      '<div><b class="num">'+s[0]+'</b><span>'+s[1]+'</span></div>').join('')+'</div>'+
+    sect('Context',paras(p.context))+
+    sect('My role &amp; team',paras(p.role))+
+    sect('Process',steps)+
+    sect('Key findings',flist(p.findings)+pull)+
+    sect('Evidence',tbl)+
+    sect('Impact',flist(p.impact))+
+    sect('Reflection','<div class="reflect"><h5>Reflection</h5>'+
+      p.reflect.map(t=>'<p>'+t+'</p>').join('')+'</div>')+
+    '<div class="dnav">'+
+      '<a class="back" data-go="work" href="#work" style="margin:0">'+BACK+' All work</a>'+
+      '<button class="btn" data-go="'+nx.id+'">Next: Project '+nx.n+' '+ARROW+'</button>'+
+    '</div>'+
+  '</div></section>';
+}).join('');
+
+/* optional cover images: drop p1.jpg … p4.jpg beside this file */
+$$('[data-cover]').forEach(box=>{
+  const img=new Image();
+  img.alt='';
+  img.onload=()=>{ box.appendChild(img); };
+  img.src=box.dataset.cover+'-web.jpg';
+});
+/* optional portrait: portrait-web.jpg (optimised copy of portrait.jpg) */
+(function(){
+  const face=$('#face'); if(!face) return;
+  const img=new Image(); img.alt='Yichao Cui';
+  img.onload=()=>face.appendChild(img);
+  img.src='portrait-web.jpg';
+})();
+
+/* ============================================================
+   VIEWS
+   ============================================================ */
+const views={};
+$$('.view').forEach(v=>views[v.id.replace('v-','')]=v);
+let current='index', busy=false;
+
+const io=new IntersectionObserver(es=>{
+  es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }});
+},{rootMargin:'0px 0px -8% 0px',threshold:.05});
+
+function reveal(view){
+  if(!view) return;
+  $$('[data-reveal]',view).forEach(el=>{ el.classList.remove('in'); io.observe(el); });
+  nextFrame(()=>$$('[data-reveal]',view).forEach(el=>{
+    if(el.getBoundingClientRect().top<innerHeight*.95){ el.classList.add('in'); io.unobserve(el); }
+  }));
+}
+
+function setNav(id){
+  const top=/^p[1-4]$/.test(id)?'work':id;
+  $$('.nav button').forEach(b=>b.setAttribute('aria-current',String(b.dataset.go===top)));
+}
+
+function show(id){
+  if(busy||!views[id]||id===current) return;
+  busy=true;
+  views[current].classList.remove('active');
+  views[id].classList.add('active');
+  current=id; setNav(id); scrollTo(0,0);
+  history.replaceState(null,'',id==='index'?location.pathname:'#'+id);
+  const T={work:'Work',pubs:'Publications',contact:'Contact',
+           p1:'Project 01',p2:'Project 02',p3:'Project 03',p4:'Project 04'};
+  document.title=(T[id]?T[id]+' · ':'')+'Yichao Cui — UX Research';
+  reveal(views[id]);
+  busy=false;
+}
+
+document.addEventListener('click',e=>{
+  const go=e.target.closest('[data-go]');
+  if(go){ e.preventDefault(); show(go.dataset.go); return; }
+  const ph=e.target.closest('[data-ph]');
+  if(ph) e.preventDefault();
+});
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Enter'&&e.key!==' ') return;
+  const t=e.target.closest&&e.target.closest('[data-go][tabindex]');
+  if(t){ e.preventDefault(); show(t.dataset.go); }
+});
+
+/* Cursor-reactive aura: each gradient leans toward the pointer at its own rate,
+   which reads as depth. Written to the standalone `translate` property rather
+   than `transform`, so it composes with the CSS drift animations instead of
+   cancelling them. Skipped for reduced-motion and for touch pointers. */
+(function(){
+  if(RM) return;
+  if(!matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+  const blobs=$$('.aura i[data-depth]');
+  if(!blobs.length) return;
+  let tx=0,ty=0,cx=0,cy=0,seen=false;
+  addEventListener('mousemove',e=>{
+    tx=e.clientX/innerWidth-0.5;
+    ty=e.clientY/innerHeight-0.5;
+    seen=true;
+  },{passive:true});
+  (function loop(){
+    cx+=(tx-cx)*0.075; cy+=(ty-cy)*0.075;
+    if(seen) for(const b of blobs){
+      const d=+b.dataset.depth;
+      b.style.translate=(cx*d).toFixed(2)+'px '+(cy*d).toFixed(2)+'px';
+    }
+    requestAnimationFrame(loop);
+  })();
+})();
+
+/* contact photo */
+(function(){
+  const box=$('#cphoto'); if(!box) return;
+  const img=new Image(); img.alt='';
+  img.onload=()=>box.appendChild(img);
+  img.src='p5-web.jpg';
+})();
+
+/* The site is a static file with no server, so the form composes a message in
+   the visitor's own mail client rather than pretending to submit it. */
+(function(){
+  const f=$('#cform'); if(!f) return;
+  const note=$('#cf-note');
+  f.addEventListener('submit',e=>{
+    e.preventDefault();
+    const email=$('#cf-email'), name=$('#cf-name'), msg=$('#cf-msg');
+    [email,name,msg].forEach(el=>el.removeAttribute('aria-invalid'));
+    const missing=[];
+    if(!msg.value.trim()){ msg.setAttribute('aria-invalid','true'); missing.push('a message'); }
+    if(!email.value.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())){
+      email.setAttribute('aria-invalid','true'); missing.push('a valid email');
+    }
+    if(missing.length){
+      note.textContent='Please add '+missing.join(' and ')+'.';
+      note.classList.add('err');
+      (missing.includes('a valid email')?email:msg).focus();
+      return;
+    }
+    note.classList.remove('err');
+    note.textContent='Opening your email app…';
+    const subject='Portfolio enquiry'+(name.value.trim()?' from '+name.value.trim():'');
+    const body=msg.value.trim()+'\n\n—\n'+(name.value.trim()||'')+'\n'+email.value.trim();
+    location.href='mailto:yichao028@gmail.com?subject='+encodeURIComponent(subject)+
+                  '&body='+encodeURIComponent(body);
+  });
+})();
+
+/* deep link, then boot */
+const h=location.hash.replace('#','');
+if(views[h]&&h!=='index'){ views.index.classList.remove('active'); views[h].classList.add('active');
+  current=h; setNav(h); }
+nextFrame(()=>reveal(views[current]));
+
+})();
+</script>
+</body>
+</html>
