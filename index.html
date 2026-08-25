@@ -162,6 +162,7 @@ p{max-width:70ch}
 
 /* ---------------- stat cards ---------------- */
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.instat{margin-bottom:20px}
 .stats div{background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:var(--r-sm);
   padding:18px 20px;box-shadow:var(--shadow)}
 .stats b{display:block;font-family:var(--display);font-size:32px;font-weight:600;
@@ -236,6 +237,8 @@ td b{color:var(--ink);font-weight:640}
 .pcover{position:relative;aspect-ratio:4/3;background:var(--canvas-2);border-radius:var(--r-sm);
   overflow:hidden;display:grid;place-items:center}
 .pcover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2}
+.pcover.fit{background:var(--canvas-2)}
+.pcover.fit img{object-fit:contain;padding:10px}
 .pcover .ph{text-align:center;padding:10px}
 .pcover .ph b{display:block;font-family:var(--mono);font-size:10px;color:var(--ink4);
   margin-bottom:3px}
@@ -257,7 +260,6 @@ td b{color:var(--ink);font-weight:640}
 .back:hover svg{transform:translateX(-3px)}
 .dhead{padding:clamp(32px,4.6vh,54px) 0 clamp(22px,3vh,32px)}
 .dhead h1{max-width:20ch;margin-bottom:18px}
-.dsum{font-size:18px;line-height:1.64;color:var(--ink2);max-width:62ch;font-style:italic}
 .dnav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;
   padding:34px 0 78px;margin-top:22px;border-top:1px solid var(--line)}
 .reflect{background:linear-gradient(135deg,var(--plum-deep),var(--plum) 70%,#6E5C9E);
@@ -267,6 +269,35 @@ td b{color:var(--ink);font-weight:640}
 .reflect p{font-family:var(--display);font-size:18.5px;line-height:1.66;
   color:rgba(255,255,255,.94);max-width:66ch}
 .reflect p + p{margin-top:14px}
+
+/* ---------------- shipped product screenshots ---------------- */
+.shots{display:grid;gap:20px}
+.shots figure{margin:0}
+.shots img{width:100%;height:auto;border:1px solid var(--line);border-radius:var(--r-sm);
+  box-shadow:var(--shadow)}
+.shots .ph{display:grid;place-items:center;aspect-ratio:16/10;background:var(--canvas-2);
+  border:1px dashed var(--line);border-radius:var(--r-sm);text-align:center}
+.shots .has-shot .ph,.shots figure.has-shot .ph{display:none}
+.shots .ph b{display:block;font-family:var(--mono);font-size:10px;color:var(--ink4);margin-bottom:3px}
+.shots .ph span{font-family:var(--mono);font-size:9px;color:var(--ink4)}
+.shots figcaption{margin-top:10px;font-size:13.5px;color:var(--ink3)}
+.shotcap{margin-top:14px;font-size:13.5px;color:var(--ink3)}
+
+/* ---------------- abstracted product wireframe ---------------- */
+.mock{margin:0 0 20px}
+.mock svg{width:100%;height:auto;display:block;border:1px solid var(--line);
+  border-radius:var(--r-sm);background:var(--canvas)}
+.mock figcaption{margin-top:10px;font-size:13px;color:var(--ink3)}
+
+/* ---------------- customer testimonials ---------------- */
+.qlist{display:grid;gap:16px}
+.qlist figure{background:var(--canvas-2);border-radius:var(--r-sm);padding:20px 24px;
+  border-left:4px solid var(--coral-soft)}
+.qlist blockquote{font-family:var(--display);font-size:17.5px;line-height:1.58;color:var(--ink);
+  font-style:italic}
+.qlist figcaption{margin-top:12px;font-size:12.5px;font-weight:680;letter-spacing:.05em;
+  text-transform:uppercase;color:var(--coral-ink)}
+@media (min-width:900px){.qlist{grid-template-columns:repeat(3,1fr)}}
 
 /* ---------------- resume ---------------- */
 /* ---------------- contact ---------------- */
@@ -582,82 +613,79 @@ const P=[
  sum:'Avoided an unnecessary ground-up rebuild. 7 of 11 improvement areas prioritized for release instead of restarting.',
  meta:[['Role','Sole researcher, end to end'],['Methods','Interviews, prototype testing']],
  stats:[['45&rarr;55%','Adoption within one year'],['$1M+','Retained renewals'],['7 of 11','Improvements prioritised'],['42','Research sessions']],
- context:['A flagship redesign stalled: more than half of enterprise customers stayed on the legacy experience, and several called the new one a barrier to renewal. Before a costly ground-up rebuild, the team needed to know what was broken and what was worth keeping.'],
+ context:['A flagship redesign stalled: more than half of enterprise customers stayed on the legacy experience, and several called the new one a barrier to renewal. The team was considering a costly ground-up rebuild without clarity on what was broken, what was worth keeping, and what needed to be fixed first.'],
  role:['Led the research end to end &mdash; scoping, recruitment, interviews, synthesis &mdash; with the Head of Product, two PMs, the Design Manager, and a senior designer.'],
- process:[['Aligned around the unknowns','A cross-functional workshop surfaced 20 documented assumptions.'],
+ process:[
+   ['Aligned around the unknowns','A two-hour session with Product, Design, Engineering and Account Management &mdash; 20 documented assumptions about user pain points.'],
+   ['Scoped quantitatively first','Usage data from 450 migrated customers &mdash; most-used events, time by area, drop-off. Closed out five assumptions and focused the qualitative work on what remained unknown.'],
    ['Phase 1 &mdash; diagnosed the adoption problem','18 interviews, 15 enterprise customers, 7+ industries &mdash; migrated vs. stalled accounts. Focused on the &ldquo;why&rdquo;: interviews over a survey &mdash; was this the right experience, not just a usable one?'],
-   ['Phase 2 &mdash; validated the redesign','24 prototype sessions with 21 customers before Design committed.']],
+   ['Phase 2 &mdash; validated the redesign','24 prototype sessions with 21 customers, ahead of design freeze and engineering commitment.']],
+ mock:'<svg viewBox="0 0 1000 596" role="img" aria-label="Abstracted wireframe of the redesigned incident workspace" preserveAspectRatio="xMidYMid meet"><defs><style>.f{font-family:-apple-system,BlinkMacSystemFont,Segoe UI,system-ui,sans-serif}.t9{font-size:9px}.t10{font-size:10px}.t11{font-size:11px}.b{font-weight:650}.mut{fill:#8C8598}.dk{fill:#3A3348}.cal{fill:#A8462C;font-weight:680;letter-spacing:.06em}</style></defs><rect width="1000" height="596" rx="10" fill="#FBF8F4"/><rect x="18" y="16" width="964" height="520" rx="8" fill="#fff" stroke="#E2DAD2"/><rect x="18" y="16" width="964" height="38" rx="8" fill="#F3EEE8"/><rect x="18" y="46" width="964" height="8" fill="#F3EEE8"/><circle cx="38" cy="35" r="4" fill="#D8D0C6"/><circle cx="52" cy="35" r="4" fill="#D8D0C6"/><circle cx="66" cy="35" r="4" fill="#D8D0C6"/><text x="88" y="39" class="f t11 mut">Incident workspace</text><text x="214" y="39" class="f t11 mut">&#8250;</text><text x="228" y="39" class="f t11 dk b">INC-0000</text><rect x="742" y="25" width="86" height="20" rx="10" fill="#5B4B8A"/><text x="785" y="39" class="f t10 b" fill="#fff" text-anchor="middle">Save</text><rect x="836" y="25" width="126" height="20" rx="10" fill="#fff" stroke="#D6CEC4"/><text x="899" y="39" class="f t10 dk" text-anchor="middle">Create response task</text><rect x="18" y="54" width="212" height="482" fill="#FAF7F3"/><line x1="230" y1="54" x2="230" y2="536" stroke="#E7DFD6"/><text x="40" y="80" class="f t9 cal">CONTENT TREE</text><g fill="#5B4B8A" opacity=".13"><rect x="40" y="92" width="150" height="9" rx="4"/><rect x="40" y="140" width="118" height="9" rx="4"/><rect x="40" y="188" width="134" height="9" rx="4"/></g><rect x="34" y="108" width="182" height="22" rx="5" fill="#EDE7F2"/><rect x="40" y="115" width="96" height="8" rx="4" fill="#5B4B8A" opacity=".5"/><g fill="#C9C2D2"><rect x="52" y="158" width="104" height="7" rx="3"/><rect x="52" y="172" width="88" height="7" rx="3"/><rect x="52" y="206" width="112" height="7" rx="3"/><rect x="52" y="220" width="80" height="7" rx="3"/><rect x="52" y="234" width="96" height="7" rx="3"/></g><rect x="246" y="70" width="472" height="84" rx="7" fill="#F7F3EE" stroke="#E7DFD6"/><text x="262" y="90" class="f t9 cal">SUMMARY</text><g fill="#B7AFC2"><rect x="262" y="102" width="90" height="7" rx="3"/><rect x="374" y="102" width="70" height="7" rx="3"/><rect x="466" y="102" width="84" height="7" rx="3"/><rect x="572" y="102" width="64" height="7" rx="3"/><rect x="262" y="120" width="76" height="7" rx="3"/><rect x="374" y="120" width="88" height="7" rx="3"/><rect x="466" y="120" width="60" height="7" rx="3"/><rect x="572" y="120" width="92" height="7" rx="3"/><rect x="262" y="138" width="104" height="7" rx="3"/><rect x="374" y="138" width="62" height="7" rx="3"/><rect x="466" y="138" width="78" height="7" rx="3"/></g><rect x="246" y="170" width="472" height="26" rx="6" fill="#F3EEE8"/><text x="260" y="187" class="f t9 cal">FILTERS</text><g><rect x="316" y="175" width="72" height="16" rx="8" fill="#fff" stroke="#D6CEC4"/><rect x="396" y="175" width="88" height="16" rx="8" fill="#fff" stroke="#D6CEC4"/><rect x="492" y="175" width="64" height="16" rx="8" fill="#fff" stroke="#D6CEC4"/><rect x="564" y="175" width="80" height="16" rx="8" fill="#EDE7F2" stroke="#C3B8D4"/></g><rect x="246" y="204" width="472" height="316" rx="7" fill="#fff" stroke="#E7DFD6"/><rect x="246" y="204" width="472" height="24" rx="7" fill="#FAF7F3"/><rect x="246" y="220" width="472" height="8" fill="#FAF7F3"/><g fill="#9A93A6"><rect x="262" y="213" width="60" height="6" rx="3"/><rect x="366" y="213" width="52" height="6" rx="3"/><rect x="462" y="213" width="58" height="6" rx="3"/><rect x="566" y="213" width="46" height="6" rx="3"/><rect x="646" y="213" width="44" height="6" rx="3"/></g><g stroke="#EFE9E1"><line x1="246" y1="228" x2="718" y2="228"/><line x1="246" y1="264" x2="718" y2="264"/><line x1="246" y1="300" x2="718" y2="300"/><line x1="246" y1="336" x2="718" y2="336"/><line x1="246" y1="372" x2="718" y2="372"/><line x1="246" y1="408" x2="718" y2="408"/><line x1="246" y1="444" x2="718" y2="444"/><line x1="246" y1="480" x2="718" y2="480"/></g><g fill="#C9C2D2"><rect x="262" y="242" width="76" height="7" rx="3"/><rect x="366" y="242" width="60" height="7" rx="3"/><rect x="462" y="242" width="70" height="7" rx="3"/><rect x="566" y="242" width="52" height="7" rx="3"/><rect x="262" y="278" width="88" height="7" rx="3"/><rect x="366" y="278" width="48" height="7" rx="3"/><rect x="462" y="278" width="64" height="7" rx="3"/><rect x="566" y="278" width="58" height="7" rx="3"/><rect x="262" y="314" width="70" height="7" rx="3"/><rect x="366" y="314" width="66" height="7" rx="3"/><rect x="462" y="314" width="54" height="7" rx="3"/><rect x="566" y="314" width="62" height="7" rx="3"/><rect x="262" y="350" width="94" height="7" rx="3"/><rect x="366" y="350" width="52" height="7" rx="3"/><rect x="462" y="350" width="72" height="7" rx="3"/><rect x="566" y="350" width="48" height="7" rx="3"/><rect x="262" y="386" width="80" height="7" rx="3"/><rect x="366" y="386" width="58" height="7" rx="3"/><rect x="462" y="386" width="60" height="7" rx="3"/><rect x="566" y="386" width="66" height="7" rx="3"/><rect x="262" y="422" width="72" height="7" rx="3"/><rect x="366" y="422" width="64" height="7" rx="3"/><rect x="462" y="422" width="56" height="7" rx="3"/><rect x="566" y="422" width="60" height="7" rx="3"/><rect x="262" y="458" width="86" height="7" rx="3"/><rect x="366" y="458" width="50" height="7" rx="3"/><rect x="462" y="458" width="68" height="7" rx="3"/><rect x="566" y="458" width="54" height="7" rx="3"/><rect x="262" y="494" width="78" height="7" rx="3"/><rect x="366" y="494" width="62" height="7" rx="3"/><rect x="462" y="494" width="58" height="7" rx="3"/><rect x="566" y="494" width="64" height="7" rx="3"/></g><g fill="#EBBF9E"><rect x="646" y="242" width="40" height="12" rx="6"/><rect x="646" y="278" width="40" height="12" rx="6"/></g><g fill="#CBDCD1"><rect x="646" y="314" width="40" height="12" rx="6"/><rect x="646" y="350" width="40" height="12" rx="6"/><rect x="646" y="386" width="40" height="12" rx="6"/><rect x="646" y="422" width="40" height="12" rx="6"/><rect x="646" y="458" width="40" height="12" rx="6"/><rect x="646" y="494" width="40" height="12" rx="6"/></g><line x1="734" y1="54" x2="734" y2="536" stroke="#E7DFD6"/><rect x="734" y="54" width="248" height="482" fill="#FAF7F3"/><text x="754" y="90" class="f t9 cal">WORK NOTES</text><rect x="750" y="102" width="216" height="64" rx="6" fill="#fff" stroke="#E7DFD6"/><g fill="#C9C2D2"><rect x="762" y="116" width="150" height="7" rx="3"/><rect x="762" y="130" width="186" height="7" rx="3"/><rect x="762" y="144" width="120" height="7" rx="3"/></g><rect x="750" y="178" width="216" height="64" rx="6" fill="#fff" stroke="#E7DFD6"/><g fill="#C9C2D2"><rect x="762" y="192" width="172" height="7" rx="3"/><rect x="762" y="206" width="140" height="7" rx="3"/><rect x="762" y="220" width="164" height="7" rx="3"/></g><rect x="750" y="254" width="216" height="64" rx="6" fill="#fff" stroke="#E7DFD6"/><g fill="#C9C2D2"><rect x="762" y="268" width="160" height="7" rx="3"/><rect x="762" y="282" width="188" height="7" rx="3"/><rect x="762" y="296" width="132" height="7" rx="3"/></g><rect x="750" y="330" width="216" height="38" rx="6" fill="#fff" stroke="#D6CEC4" stroke-dasharray="4 3"/><text x="858" y="354" class="f t10 mut" text-anchor="middle">Add a note</text><g class="f t10 b" fill="#fff"><circle cx="205" cy="119" r="11" fill="#A8462C"/><text x="205" y="123" text-anchor="middle">1</text><circle cx="482" cy="112" r="11" fill="#A8462C"/><text x="482" y="116" text-anchor="middle">2</text><circle cx="700" cy="183" r="11" fill="#A8462C"/><text x="700" y="187" text-anchor="middle">3</text><circle cx="952" cy="86" r="11" fill="#A8462C"/><text x="952" y="90" text-anchor="middle">4</text></g><text x="18" y="566" class="f t11 dk"><tspan class="b" fill="#A8462C">1</tspan> Left content tree replaces tab switching &#183; <tspan class="b" fill="#A8462C">2</tspan> Key fields visible in the summary &#183; <tspan class="b" fill="#A8462C">3</tspan> Filters sit directly above the table &#183; <tspan class="b" fill="#A8462C">4</tspan> Work notes stay in the incident</text><text x="18" y="586" class="f t10 mut">Layout only &#8212; not a product screenshot, and no customer data shown.</text></svg>',
  findings:[['Keep critical information visible and easy to scan','Tab switching forced analysts to rebuild context. The consolidated landing page and content tree became the architectural foundation.'],
    ['Keep secondary actions within the incident context','Response-task creation moved into a sidebar; filters sit directly above the data table.'],
    ['Protect analysts&rsquo; primary workspace','Four columns felt crowded on laptops. Work notes stayed right; the checklist moved central.'],
    ['Design around recurring user mindsets','5 patterns &mdash; including &ldquo;Familiar beats clever&rdquo; &mdash; became a reusable decision framework.']],
- table:{head:['Improvement area','Reach','Impact','Prioritised'],
-   rows:[['Tab switching breaks investigation flow','Most customers','High','Yes'],
-     ['Scrolling to reach key incident fields','Most customers','High','Yes'],
-     ['Overview adds clicks without aiding triage','Most customers','High','Yes'],
-     ['Auto-opening panel needs manual closing','Some customers','High','Yes'],
-     ['Duplicate entry points obscure the right tab','Some customers','Medium','Yes'],
-     ['Filtering repeats setup across sessions','Few customers','Low','&mdash;'],
-     ['Manual refresh to keep queues current','Few customers','Low','&mdash;']],
-   note:'Abstracted from the prioritisation matrix used with Product and Design. Customer names and product screens are omitted.'},
- impact:[['Avoided an unnecessary ground-up rebuild','7 of 11 improvement areas prioritized for release instead of restarting.'],
+impact:[
    ['Addressed roughly half of the prior year&rsquo;s design debt','Validation finalized a base design, confirmed 3 variations, and identified 6 refinements.'],
-   ['Adoption increased from 45% to 55% within one year','The redesign contributed to $1M+ in retained renewals.'],
    ['Introduced a reusable research sequence','&ldquo;Validate assumptions before fielding&rdquo; was reused on other flagship initiatives.'],
    ['Created a lasting decision framework','5 user mindsets became the lens for evaluating future concepts.']],
- reflect:['When adoption struggles, the answer is not more redesign &mdash; it is reducing uncertainty about what must change and what users already value. Adoption rarely breaks on one usability issue; it sits between workflow fit, familiarity, information architecture, and willingness to change.']},
+ quotes:[['&ldquo;This is very, very good, actually, to see it up front&hellip; you have removed a lot of things which are unnecessary&hellip; the details up front is really good.&rdquo;','Deloitte'],
+   ['&ldquo;I like the most how everything seems to&hellip; more stuff has been combined to one screen, where you have to switch interfaces less&hellip; the less we can switch and stay in the same place, the better.&rdquo;','Church of Jesus Christ'],
+   ['&ldquo;This looks very good to me actually. It&rsquo;s compact like you said, it&rsquo;s in a single pane. You get a complete view without having to do much clicks.&rdquo;','Standard Chartered']],
+ reflect:[
+   'When adoption is struggling, redesigning everything is rarely the right starting point. I learned to use research to reduce uncertainty before expanding solution scope &mdash; align on assumptions, close what existing evidence already answers, then validate only what matters most.',
+   'Adoption problems rarely come down to a single usability issue; they sit between workflow fit, familiarity, information architecture and willingness to change. Separating what must change from what users already value is one of research&rsquo;s most important contributions.']},
 
 {id:'p2',n:'02',kind:'JTBD interviews &middot; Opportunity definition',
  title:'Defining the first use case for a cybersecurity AI agent',
  hook:'Led JTBD research that turned an internally debated backlog into a ranked set of AI-agent opportunities, defining the first use case and its human-in-the-loop trust boundary.',
  sum:'Informed the first AI-agent use case. An internally debated list became a user-grounded ranking of 3; Product took the top 2.',
  meta:[['Role','Led end to end'],['Methods','JTBD interviews']],
- stats:[['1&ndash;2 hrs','Saved per manager, per week'],['~2 months','Product &amp; engineering effort avoided']],
- context:['The company moved quickly into AI agents with several hypothesized use cases and no user evidence. We needed to find where an agent creates real value in security managers&rsquo; daily work &mdash; and where human judgment must stay in control.'],
+ cover:'p6',
+ stats:[['1&ndash;2 hrs','Estimated saved per manager, per week'],['~2 months','Product &amp; engineering effort avoided']],
+ context:['The company moved quickly into AI agents. Product had several hypothesised use cases but no evidence-based way to decide which mattered most, or where to begin. The team was preparing to build before understanding where an agent would create meaningful value in security managers&rsquo; daily work &mdash; risking the wrong use case, for an unvalidated persona, at the wrong level of autonomy.'],
  role:['Led the study end to end &mdash; scoping, recruitment, interviews, synthesis &mdash; partnering with the PMs and designer driving AI-agent work for the business unit.'],
- process:[['Reframed the problem to two foundational questions','Who are security managers, and where do recurring challenges create agent opportunities?'],
-   ['Conducted JTBD interviews','4 managers leading global SOCs with 10+ analysts and 400&ndash;700 incidents a month.'],
-   ['Prioritized opportunities','Ranked by consistency of need, effort reduced, and where human judgment must remain.']],
+ process:[
+   ['Reframed the question','From &ldquo;what can an agent do?&rdquo; to &ldquo;what work is worth delegating?&rdquo; Two foundational questions: who are security managers, and where do their recurring challenges create agent opportunities?'],
+   ['Ran JTBD interviews with 4 security managers','Mapped recurring responsibilities, the manual work that filled their week, and the decisions they would not hand over.'],
+   ['Synthesised and prioritised','Clustered the findings into three candidate opportunities, then ranked them by how consistently the problem appeared, how much manual effort an agent could plausibly reduce, and where human judgment needed to remain.']],
  findings:[['Explain why incident-response time deviates from target','Surface deviations and supporting evidence; leave interpretation to the manager.'],
    ['Highlight likely bottlenecks behind slower response','Use assignment timing, reassignment, and follow-up duration for a first-pass diagnosis.'],
    ['Support incident-quality and compliance reviews','Select cases, summarize notes, flag deviations &mdash; managers keep final judgment.']],
  pull:'Across all three opportunities, the same pattern emerged: AI earned trust by reducing the investigation required before a decision &mdash; not by making the decision itself.',
- table:{head:['Opportunity','Consistency of need','Effort reduced','Outcome'],
-   rows:[['Explain why response time deviates from target','High','High','Selected &mdash; first build'],
-     ['Surface likely bottlenecks behind slower response','High','Medium','Selected &mdash; second'],
-     ['Support incident-quality &amp; compliance review','Medium','Medium','Deferred']],
-   note:'Ranking criteria applied across the four JTBD interviews.'},
- impact:[['Informed the first AI-agent use case','An internally debated list became a user-grounded ranking of 3; Product took the top 2.'],
-   ['Established a testable efficiency hypothesis','Estimated 1&ndash;2 hours saved per security manager per week.'],
-   ['Reduced risk before build','Avoided roughly 2 months of Product and Engineering effort on a lower-priority concept.'],
+impact:[
+   ['Informed the first AI-agent use case','An internally debated list became a user-grounded ranking of 3; Product took the top 2.'],
    ['Defined a human-in-the-loop trust boundary','AI reduces investigative legwork; final operational and compliance calls stay human.']],
- reflect:['Start with the work, not the technology: what users want to delegate matters more than what an agent can automate. Trust depends less on whether AI is accurate than on what users hand over &mdash; and what happens if the AI is wrong.']},
+ shots:[['p6','Manager overview &mdash; AI analysis of response-time metrics'],
+   ['p7','Agent output &mdash; bottleneck analysis and recommendations']],
+ reflect:[
+   'When a new capability arrives it is tempting to start with what the AI can do. The more useful question is what work is worth delegating in the first place &mdash; starting from users&rsquo; jobs, recurring friction and decision responsibilities surfaces opportunities grounded in real value rather than technical novelty or ease of build.',
+   'Trust turned out to depend less on whether the AI was accurate than on what users were asked to hand over, and what followed if it was wrong. Managers welcomed AI taking on investigative legwork while keeping consequential judgment. As systems become more agentic, UXR has to define not just the right use case but the right relationship between automation, delegation and human oversight &mdash; so I now start with the user&rsquo;s workflow and decision boundaries before evaluating the AI experience itself.']},
 
 {id:'p3',n:'03',kind:'Concept testing &middot; AI interaction patterns',
  title:'Designing trust, control and transparency into AI-native security experiences',
  hook:'Owned the security research for a cross-business-unit AI initiative, shaping four trust, transparency and control patterns in the shipped AI-native experience.',
  sum:'Shaped key interaction patterns in the shipped AI experience. Expandable AI reasoning, manual approval for consequential actions, feedback on rejected actions.',
  meta:[['Role','Owned research for my business unit'],['Methods','Concept and prototype testing']],
- stats:[['4','Patterns shaped in the shipped experience'],['Cross-BU','Guidance reused by other teams']],
- context:['As the company moved toward an AI-native vision, Design had proposed general AI interaction patterns. We needed to know whether they worked for security professionals, and how they should support trust and control when AI acts on a user&rsquo;s behalf.'],
+ stats:[['4','Patterns shaped in the shipped experience'],['Cross-BU','Design guidance reused by other teams']],
+ context:['As the company moved toward an AI-native vision, Design had proposed general AI interaction patterns. We needed to know whether they worked for high-stakes security workflows, and how they should support trust and control when AI acts on a user&rsquo;s behalf.'],
  role:['Owned the research for my business unit inside a cross-BU initiative &mdash; recruitment through synthesis &mdash; and presented with the team to the Product VP and Design VP.'],
- process:[['Reframed the research','From testing patterns in isolation to where AI can act, and how patterns fit mental models.'],
-   ['Mapped what we knew vs. needed to validate','Separated tasks users would delegate, review, or keep.'],
-   ['Validated the use cases first','2 exploratory sessions to clarify assumptions before prototypes.'],
+ process:[
+   ['Reframed the research','From testing patterns in isolation to where AI can act, and how patterns fit mental models.'],
+   ['Mapped the known against the unvalidated','A working session with Design separated what prior research and customer feedback already answered from what still needed testing &mdash; sorting tasks into those users would fully delegate, those they would review before approval, and those they would keep.'],
+   ['Validated the scenarios before the patterns','3 exploratory sessions confirmed the prototypes sat in realistic use cases, so concept testing would not evaluate interaction patterns in scenarios users would never accept.'],
    ['Tested the interactions','5 concept-testing sessions on reasoning, trust, control, and oversight.']],
  findings:[['Make AI reasoning available without overwhelming the workflow','Access on demand, not always on &mdash; an expandable view balanced transparency with focus.'],
-   ['Preserve human control over consequential actions','Routine work can be delegated; user-facing actions need approval and feedback.'],
+   ['Preserve human control over consequential actions','Routine work can be delegated; actions that could affect end users &mdash; quarantining a server, for instance &mdash; need approval and feedback.'],
    ['Keep AI and human actions in one operational history','A unified timeline supports reconstruction, real-time collaboration, and audits.'],
    ['Make AI-generated information traceable','Show the references behind outputs and separate AI interpretation from system fact.']],
- table:{head:['Task type','Autonomy expected','Mechanism'],
-   rows:[['Routine, reversible background work','Delegate','Expandable AI reasoning'],
-     ['Proposed actions affecting end users','Review before execution','Manual approval, partial approval, feedback'],
-     ['Consequential and compliance judgment','Retain with the human','Unified AI + human timeline, traceable references']],
-   note:'The autonomy boundary that emerged across the concept-testing sessions.'},
- impact:[['Shaped key interaction patterns in the shipped AI experience','Expandable AI reasoning, manual approval for consequential actions, feedback on rejected actions.'],
-   ['Improved visibility and accountability','A unified timeline of AI and human activity now supports collaboration and audits.'],
-   ['Created reusable AI design guidance','A knowledge base referenced by teams in other business units.']],
- reflect:['Trust was not earned by intelligent-looking output. It came from visible reasoning, control over consequential actions, clear provenance, and accountability for what both sides did. UXR&rsquo;s job is evaluating system behavior and the human&ndash;AI relationship, not just usability.']},
+impact:[
+   ['Shaped the interaction patterns in the shipped AI experience','Expandable AI reasoning, manual approval for consequential actions such as quarantine, and feedback on rejected actions.']],
+ shotsCaption:'Expandable reasoning in context',
+ shots:[['p8',''],['p9','']],
+ reflect:[
+   'Trust in AI stopped being abstract here. Users did not accept an agent because it looked intelligent &mdash; trust came from concrete mechanisms: enough visible reasoning to understand an action, control when consequences were high, clear provenance, and a way to reconstruct what both sides had done.',
+   'It also changed how I test AI. A pattern tried in an arbitrary scenario tells you whether the interface is understandable, not whether the interaction belongs in the user&rsquo;s world. As agents move from surfacing information to taking action, UXR has to evaluate system behaviour and the human&ndash;AI relationship, not just usability.']},
 
 {id:'p4',n:'04',kind:'Mixed methods &middot; Cross-functional programme',
  title:'Turning implementation barriers into cross-functional initiatives',
@@ -665,26 +693,24 @@ const P=[
  sum:'Turned a broad concern into a shared roadmap. Short-, medium-, and long-term recommendations for five functions.',
  meta:[['Role','Co-led with one researcher'],['Methods','Literature review, interviews']],
  stats:[['5','Functions aligned'],['15+','Products in scope'],['3','Roadmap horizons']],
- context:['Adoption was a top priority and implementation the critical lever. Customers stalled on foundational features, and real-world adoption sat below the 50% internal target across a portfolio of 15+ products.'],
+ context:['The business unit had identified adoption as a top priority and implementation as the critical lever to improve it. Customers stalled on foundational features, and real-world adoption sat below the 50% internal target across a portfolio of 15+ products.'],
  role:['Ran the study with another researcher &mdash; literature review plus interviews with 5 customers, 9 implementation partners, and 2 internal teams &mdash; alongside product leadership, Partner Excellence, and Customer Success.'],
- process:[['Scoped before fielding','Reviewed implementation studies from other business units to isolate open questions.'],
+ process:[
+   ['Scoped before fielding','Reviewed implementation studies from other business units to separate established knowledge from the questions this study still needed to answer.'],
    ['Adapted an existing framework','Focused the study on the hypotheses leadership most needed tested.'],
-   ['Interviewed the people doing the work','5 customers and 9 implementation partners &mdash; administrators, implementers, and solution architects &mdash; plus 2 internal teams.'],
-   ['Identified why barriers existed','Interviews traced the root causes, the workarounds implementers built, and the support they expected.']],
- findings:[['Set expectations before implementation','Unclear tiers and constraints drove customization and slow time to value; enablement arrived too late.'],
-   ['Make guidance findable and actionable','Good resources were scattered; customers needed a centralized, role-specific path.'],
-   ['Reduce friction when implementation becomes complex','Integrations, configuration limits, and slow support cases delayed every role.']],
- table:{head:['Journey stage','Barrier','Horizon','Owner'],
-   rows:[['Expectations','Tiers and scope unclear at kickoff','Short','Product, Customer Success'],
-     ['Guidance','Resources scattered across platforms','Medium','Documentation'],
-     ['Configuration','Integrations and limited config tooling','Long','Product, Engineering'],
-     ['Support','Slow escalation paths','Medium','Customer Success']],
-   note:'Recommendations were organised into short-, medium- and long-term horizons with named owners.'},
- impact:[['Turned a broad concern into a shared roadmap','Short-, medium-, and long-term recommendations for five functions.'],
-   ['Aligned 5 functions around shared evidence','A common view of barriers and clearer ownership of improvements.'],
+   ['Interviewed across the whole chain','Customers, implementation partners &mdash; administrators, implementers and solution architects &mdash; and internal teams, tracing why barriers existed, the workarounds people built, and the support they expected.']],
+ findings:[
+   ['Set expectations before implementation','Customers began without a clear picture of product tiers, capabilities or constraints, driving avoidable customisation and slower time to value. Demos, webinars and onboarding helped, but landed after assumptions had already formed.'],
+   ['Make guidance findable and actionable','Good documentation, community resources and office hours existed, but were spread across platforms, so customers and partners could not find the right guidance at the moment they needed it. The gap pointed to a centralised, role-specific path linking self-service content to clear escalation.'],
+   ['Reduce friction when implementations become complex','Third-party integrations, configurations that split data and workflows across organisational groups, limited interface-configuration tooling and slow support cases repeatedly delayed administrators, implementers and architects.']],
+impact:[
+   ['Informed the AI agent roadmap for automated implementation','Identified where implementation could be automated and what users needed from it, feeding the roadmap for an AI playbook and implementation agent.'],
    ['Strengthened the Resource Library as a central hub','Outbound PMs refined it into a destination for updates, announcements, FAQs, and quick-start guidance.'],
    ['Prompted documentation centralization','The Documentation team consolidated scattered resources across the security product portfolio.']],
- reflect:['Enterprise experience does not begin and end in the interface &mdash; expectations, onboarding, documentation, partners, and support shape it too. And handoff is the start of a measurement loop, not the end of the research.']}
+ shots:[['p10','Redesigned SecOps Resource Library, now live for all customers']],
+ reflect:[
+   'This project expanded what I count as the user experience. In enterprise products it does not start at the interface or end when a feature ships &mdash; onboarding, documentation, implementation partners, support, configuration and the expectations set long beforehand all shape it.',
+   'So I no longer assume research should produce a list of product fixes. I map the system of dependencies around the journey and ask which team owns each part &mdash; here that meant six functions acting on the same evidence. And I treat handoff as the start of a measurement loop rather than the end: teams intervene, follow-up evidence shows what moved and what to ask next.']}
 ];
 
 /* ============================================================
@@ -695,7 +721,7 @@ const cover = id => '<div class="pcover" data-cover="'+id+'"><div class="ph"><b>
 
 $('#plist').innerHTML = P.map(p=>
   '<article class="pcard" data-go="'+p.id+'" role="link" tabindex="0">'+
-    cover(p.id)+
+    cover(p.cover||p.id)+
     '<div class="pbody">'+
       '<div class="pnum"><b>'+p.n+'</b><span>'+p.kind+'</span></div>'+
       '<h3>'+p.title+'</h3>'+
@@ -712,7 +738,7 @@ $('#details').innerHTML = P.map((p,i)=>{
   const flist=a=>'<div class="flist">'+a.map(x=>'<div><b>'+x[0]+'</b><p>'+x[1]+'</p></div>').join('')+'</div>';
   const steps='<div class="steps">'+p.process.map((x,k)=>
     '<div><span class="n">'+String(k+1).padStart(2,'0')+'</span><p><b>'+x[0]+'.</b> '+x[1]+'</p></div>').join('')+'</div>';
-  const tbl='<div class="tw"><table><thead><tr>'+p.table.head.map(h=>'<th>'+h+'</th>').join('')+
+  const tbl=!p.table?'':'<div class="tw"><table><thead><tr>'+p.table.head.map(h=>'<th>'+h+'</th>').join('')+
     '</tr></thead><tbody>'+p.table.rows.map(r=>'<tr>'+r.map((c,ci)=>
       '<td'+(ci===0?'><b>'+c+'</b>':'>'+c)+'</td>').join('')+'</tr>').join('')+
     '</tbody></table></div><p class="small muted" style="margin-top:9px">'+p.table.note+'</p>';
@@ -722,16 +748,26 @@ $('#details').innerHTML = P.map((p,i)=>{
       '<a class="back" data-go="work" href="#work">'+BACK+' All work</a>'+
       '<div class="kick" data-reveal>Project '+p.n+' &middot; '+p.kind+'</div>'+
       '<h1 data-reveal style="--i:1">'+p.title+'</h1>'+
-      '<p class="dsum" data-reveal style="--i:2">'+p.sum+'</p>'+
     '</div>'+
-    '<div data-reveal style="--i:3" class="stats">'+p.stats.map(s=>
-      '<div><b class="num">'+s[0]+'</b><span>'+s[1]+'</span></div>').join('')+'</div>'+
+    sect('Impact',
+      '<div class="stats instat">'+p.stats.map(s=>
+        '<div><b class="num">'+s[0]+'</b><span>'+s[1]+'</span></div>').join('')+'</div>'+
+      flist(p.impact))+
+    (p.quotes ? sect('Customer testimonials',
+      '<div class="qlist">'+p.quotes.map(q=>
+        '<figure><blockquote>'+q[0]+'</blockquote><figcaption>'+q[1]+'</figcaption></figure>'
+      ).join('')+'</div>') : '')+
     sect('Context',paras(p.context))+
     sect('My role &amp; team',paras(p.role))+
     sect('Process',steps)+
     sect('Key findings',flist(p.findings)+pull)+
-    sect('Evidence',tbl)+
-    sect('Impact',flist(p.impact))+
+    (p.mock ? sect('Shipped experience','<figure class="mock">'+p.mock+
+      '<figcaption>The Redesigned Workspace (Abstracted due to NDA)</figcaption></figure>') : '')+
+    (p.table ? sect('Evidence',tbl) : '')+
+    (p.shots ? sect('Shipped experience','<div class="shots">'+p.shots.map(sh=>
+      '<figure data-shot="'+sh[0]+'"><div class="ph"><b>SCREENSHOT</b><span>'+sh[0]+'-web.jpg</span></div>'+
+      (sh[1]?'<figcaption>'+sh[1]+'</figcaption>':'')+'</figure>').join('')+'</div>'+
+      (p.shotsCaption?'<p class="shotcap">'+p.shotsCaption+'</p>':'')) : '')+
     sect('Reflection','<div class="reflect"><h5>Reflection</h5>'+
       p.reflect.map(t=>'<p>'+t+'</p>').join('')+'</div>')+
     '<div class="dnav">'+
@@ -745,7 +781,13 @@ $('#details').innerHTML = P.map((p,i)=>{
 $$('[data-cover]').forEach(box=>{
   const img=new Image();
   img.alt='';
-  img.onload=()=>{ box.appendChild(img); };
+  img.onload=()=>{
+    // The cover slot is 4:3. Crop images that match it; letterbox the ones that
+    // don't, so a wide screenshot is shown whole rather than sliced.
+    const r=img.naturalWidth/img.naturalHeight;
+    if(Math.abs(r-4/3)>0.12) box.classList.add('fit');
+    box.appendChild(img);
+  };
   img.src=box.dataset.cover+'-web.jpg';
 });
 /* optional portrait: portrait-web.jpg (optimised copy of portrait.jpg) */
@@ -830,6 +872,13 @@ document.addEventListener('keydown',e=>{
     requestAnimationFrame(loop);
   })();
 })();
+
+/* shipped-product screenshots: drop p6-web.jpg / p7-web.jpg beside this file */
+$$('[data-shot]').forEach(fig=>{
+  const img=new Image(); img.alt='';
+  img.onload=()=>{ fig.insertBefore(img, fig.firstChild); fig.classList.add('has-shot'); };
+  img.src=fig.dataset.shot+'-web.jpg';
+});
 
 /* contact photo */
 (function(){
